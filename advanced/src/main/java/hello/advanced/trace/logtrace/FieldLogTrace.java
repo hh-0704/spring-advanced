@@ -47,10 +47,10 @@ public class FieldLogTrace implements LogTrace {
     }
 
     private void releaseTraceId() {
-        if (traceIdHolder == null) {
-            traceIdHolder = new TraceId();
+        if (traceIdHolder.isFirstLevel()) {
+            traceIdHolder = null;   //destroy
         } else {
-            traceIdHolder = traceIdHolder.createNextId();
+            traceIdHolder = traceIdHolder.createPreviousId();
         }
     }
 
